@@ -42,7 +42,7 @@ header div{display:flex;gap:26px;margin-left:auto}
 .t h1,.t h2{font-weight:200;font-size:clamp(28px,3.2vw,60px);line-height:1.08;letter-spacing:-.02em}
 .t p{margin-top:10px;color:var(--soft);font-size:clamp(16px,1.25vw,18px)}
 .doors{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(28px,6vw,96px)}
-.doors a{pointer-events:auto;font-weight:200;font-size:clamp(34px,5vw,72px);line-height:1.2;letter-spacing:-.02em;background:linear-gradient(var(--ember),var(--ember)) 0 96%/0 2px no-repeat;transition:background-size .4s,color .3s}
+.doors a{pointer-events:auto;font-weight:200;font-size:clamp(28px,3.2vw,60px);line-height:1.2;letter-spacing:-.02em;background:linear-gradient(var(--ember),var(--ember)) 0 96%/0 2px no-repeat;transition:background-size .4s,color .3s}
 .doors a:hover{color:#dcebff;background-size:100% 2px}
 .cue{display:block;margin:0 auto;width:1px;height:46px;background:linear-gradient(rgba(238,243,250,0),rgba(238,243,250,.75));transform-origin:top;animation:cue 2.6s cubic-bezier(.6,0,.3,1) infinite}
 @keyframes cue{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(14px);opacity:0}}
@@ -77,7 +77,7 @@ html.wait{overflow:hidden}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=Math.random,TAU=Math.PI*2;
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=innerWidth/innerHeight<.8,dir=tall?'p/':'l/',AR=tall?9/16:16/9;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=innerWidth/innerHeight<.8,dir=tall?'p/':innerWidth*(devicePixelRatio||1)>2100?'x/':'l/',AR=tall?9/16:16/9;
 const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:false}),stage=$('#stage'),texts=$$('.t'),pin=$('#pin');
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 
@@ -319,7 +319,7 @@ void main(){vec3 w=p;if(flip>.5&&flip<1.5){w.z=-w.z;w.x+=sin(w.y*9.+w.z*7.+t*1.6
   if(prism>.5)tint=.62+.42*cos(6.2832*(g*1.1+atan(p.x,p.y-4.)*.16+t*.04+vec3(0.,.33,.67)));if(c<hole){tint=vec3(.004);hot=0.;gl_PointSize*=1.5;}tint=mix(tint,vec3(1.,.78,.66),sun*.7);  /* a headlamp climbs the route to the summit, leaving a lit rope behind it */
   if(act.y>.01){float id=float(gl_VertexID),me_=id/nr,go=min(1.,fract(t/11.)*1.25);if(id<nr){float on=step(me_,go);on=step(me_,go);float head=smoothstep(.012,.0,abs(me_-go));tint=mix(tint,vec3(1.,.70,.34)*(1.25+head*5.),act.y*on);gl_PointSize*=1.+act.y*(on*.10-.25+head*2.8);}}
   float e_=e;if(e>2.){e_=(e-2.)*1.15;tint=mix(tint,vec3(1.,.74,.40),act.z*.85);}hot*=mix(1.,.4,act.z);
-  tint*=mix(1.,e_,ez);if(at3>.5){gl_PointSize=min(gl_PointSize,H_);if(p.z<0.||d<1.2)gl_Position=vec4(2.,2.,2.,1.);}
+  tint*=mix(1.,max(e_,.3),ez);if(at3>.5){gl_PointSize=min(gl_PointSize,H_);if(p.z<0.||d<1.2)gl_Position=vec4(2.,2.,2.,1.);}
   rim=.35+.65*smoothstep(-1.2,1.6,p.z-2.75+(p.x*-.4));fog=flip;sz=gl_PointSize;}`,`
 in float hot,rim,fog,sz;in vec3 tint;in vec2 at;out vec4 o;uniform float sun,lum,metal,hotk;uniform vec3 tcol;uniform sampler2D dep;void main(){if(fog>.5&&fog<1.5&&texture(dep,at).g<.5)discard;vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;
   vec3 n=vec3(q.x,-q.y,sqrt(1.-r));float l=max(0.,dot(n,normalize(vec3(-.45,.75,.45))));float fl=smoothstep(3.,11.,sz);l=mix(.5,l,fl);
