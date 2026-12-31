@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atishay cavern homepage</title>
-<meta name="claude:search" content="An interactive homepage set in a lifelike dark cavern. A huge ring stands in still black water in front of a snowy mountain at night, holding a black hole made of thousands of icy particles that scatter from the cursor and change shape as you scroll. The cursor also lights hidden drawings on the cave walls and ripples the water. Also called a personal site, landing page or 3D particle scene.">
+<title>Atishay Jain</title>
+<meta name="description" content="Atishay Jain: race car parts for Longhorn Racing, and the mountains I have climbed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
 <style>
@@ -52,7 +52,7 @@ html.wait{overflow:hidden}
 <canvas id="gl" role="img" aria-label="A dark cavern with still water. A huge ring holds a floating cloud of particles in front of a snowy mountain at night."></canvas>
 <div class="shade"></div>
 <header><button data-go="0">Atishay Jain</button><div><a href="projects/">Projects</a><a href="adventures/">Adventures</a></div></header>
-<section class="t on"><h1>Atishay Jain</h1><p id="hint">Move your mouse. It notices.</p></section>
+<section class="t on"><h1>Atishay Jain</h1></section>
 <section class="t"><h2>Speed</h2></section>
 <section class="t"><h2>Altitude</h2></section>
 <section class="t"><h2>Curiosity</h2></section>
@@ -66,7 +66,6 @@ html.wait{overflow:hidden}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=Math.random,TAU=Math.PI*2;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=innerWidth/innerHeight<.8,dir=tall?'p/':'l/',AR=tall?9/16:16/9;
 const cv=$('#gl'),gl=cv.getContext('webgl2',{antialias:false,alpha:false}),stage=$('#stage'),texts=$$('.t'),pin=$('#pin');
-if(matchMedia('(hover:none)').matches)$('#hint').textContent='Touch it. It notices.';
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 
 /* ---------- the camera the cavern was rendered with (metres: x right, y into the cave, z up) ---------- */
