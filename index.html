@@ -44,6 +44,10 @@ header div{display:flex;gap:26px;margin-left:auto}
 .doors{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(28px,6vw,96px)}
 .doors a{pointer-events:auto;font-weight:200;font-size:clamp(34px,5vw,72px);line-height:1.2;letter-spacing:-.02em;background:linear-gradient(var(--ember),var(--ember)) 0 96%/0 2px no-repeat;transition:background-size .4s,color .3s}
 .doors a:hover{color:#dcebff;background-size:100% 2px}
+.cue{display:block;margin:0 auto;width:1px;height:46px;background:linear-gradient(rgba(238,243,250,0),rgba(238,243,250,.75));transform-origin:top;animation:cue 2.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes cue{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(14px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.cue{animation:none}}
+@media(max-width:480px){.doors{gap:4px 22px}.doors a{font-size:30px}#marks{right:0}#marks button{width:24px;height:24px}#marks button::after{width:2px;height:9px;opacity:.26}#marks .on::after{height:18px}}
 /* loading: a tiny version of the ring and the black hole, drawn in the canvas; #load only speaks to screen readers */
 #load{position:absolute;inset:0;pointer-events:none}
 .shade,header,.t,#again,#marks{transition:opacity 1s,visibility 0s,transform .9s,color .2s}
@@ -62,7 +66,7 @@ html.wait{overflow:hidden}
 <canvas id="gl" role="img" aria-label="A dark cavern with still water. A huge ring holds a floating cloud of particles in front of a snowy mountain at night."></canvas>
 <div class="shade"></div>
 <header><div><a href="projects/">Projects</a><a href="adventures/">Adventures</a></div></header>
-<section class="t on"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Atishay Jain</h1></section>
+<section class="t on"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Atishay Jain</h1><span class="cue" aria-hidden="true"></span></section>
 <section class="t"><h2>Speed</h2></section>
 <section class="t"><h2>Altitude</h2></section>
 <section class="t"><h2>Curiosity</h2></section>
