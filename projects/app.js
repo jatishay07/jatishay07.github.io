@@ -4416,7 +4416,7 @@ void main() {
   if(st<.999)col=fly(vec2(c0.x,1.-c0.y));
   if(st>.001){vec2 g=c0;if(pd>.0){for(int i=0;i<3;i++){D=texture(dep,vec2(g.x,1.-g.y)).r;g=clamp(c0-par*(1./max(D,.2)-1./pd)*pd*.5,.001,.999);}D=texture(dep,vec2(g.x,1.-g.y)).r;}
    vec3 S=texture(s,vec2(g.x,1.-g.y)).rgb;
-   if(fanR.z>0.){vec2 f=(g-fanR.xy)/fanR.zw;if(f.x>0.&&f.x<1.&&f.y>0.&&f.y<1.){float n=mod(uT*9.,12.),n0=floor(n);vec2 u=vec2(f.x,1.-f.y);vec3 F=mix(texture(fan,vec2((u.x+mod(n0,4.))/4.,(u.y+floor(n0/4.))/3.)).rgb,texture(fan,vec2((u.x+mod(mod(n0+1.,12.),4.))/4.,(u.y+floor(mod(n0+1.,12.)/4.))/3.)).rgb,n-n0);float ed=min(min(f.x,1.-f.x)*fanR.z,min(f.y,1.-f.y)*fanR.w);if(g.x>.995-fanR.z*0.)ed=max(ed,.0);S=mix(S,F,step(0.,ed));}}
+   if(fanR.z>0.){vec2 f=(g-fanR.xy)/fanR.zw;if(f.x>0.&&f.x<1.&&f.y>0.&&f.y<1.){float n=mod(uT*36.,12.),n0=floor(n);vec2 u=vec2(f.x,1.-f.y);vec3 F=mix(texture(fan,vec2((u.x+mod(n0,4.))/4.,(u.y+floor(n0/4.))/3.)).rgb,texture(fan,vec2((u.x+mod(mod(n0+1.,12.),4.))/4.,(u.y+floor(mod(n0+1.,12.)/4.))/3.)).rgb,n-n0);float ed=min(min(f.x,1.-f.x)*fanR.z,min(f.y,1.-f.y)*fanR.w);if(g.x>.995-fanR.z*0.)ed=max(ed,.0);S=mix(S,F,step(0.,ed));}}
    col=mix(col,S,st);}
   if(em>.001){vec3 Z=texture(e,vec2(c0.x,1.-c0.y)).rgb;col=mix(col,Z,em);vec2 g=(q-hub)*vec2(asp,1.);col*=1.-.93*em*exp(-pow(dot(g,g)*hs,1.4));}
   if(scan<8.){vec3 Y=C+d*(D/max(.05,dot(d,fw)));float k=scan-(-Y.x)*.55-.05*h(floor(Y.zy*40.))-D*.05;float vis=smoothstep(0.,.22,k);col=mix(vec3(.004,.007,.013),col,vis)+vec3(.35,.62,1.)*exp(-pow((k-.05)*9.,2.))*.35*(.4+.6*h(floor(gl_FragCoord.xy/2.)));}
