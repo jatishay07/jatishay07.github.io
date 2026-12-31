@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atishay Jain</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04060a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atishay Jain">
+<meta property="og:description" content="Race car parts for Longhorn Racing, and the mountains I have climbed.">
+<meta property="og:image" content="https://jatishay07.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Atishay Jain: race car parts for Longhorn Racing, and the mountains I have climbed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
@@ -59,7 +66,6 @@ html.wait{overflow:hidden}
 <nav class="t" aria-label="Where to go"><div class="doors"><a href="projects/">Projects</a><a href="adventures/">Adventures</a></div></nav>
 <div id="load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></div>
 <nav id="marks" aria-label="Stops on this page"><button data-go="0" aria-label="Start"></button><button data-go="1" aria-label="Speed"></button><button data-go="2" aria-label="Altitude"></button><button data-go="3" aria-label="Curiosity"></button><button data-go="4" aria-label="Projects and Adventures"></button></nav>
-<button id="again">Replay intro</button>
 </div></div>
 <script>
 {
@@ -425,7 +431,6 @@ function frame(ms){
 pal.set(K.p);tint.splice(0,3,...K.t);
 const root=document.documentElement.classList;
 const live=()=>{pin.classList.add('live');root.remove('wait')};
-$('#again').addEventListener('click',()=>{scrollTo(0,0);go(0);p=0;phase=0;shown=rev=wide=0;scl=SMALL;born=Infinity;start();pin.classList.remove('live');root.add('wait')});
 (async()=>{size();last=now=idle=performance.now()/1000;born=Infinity;touched=now-2;root.add('wait');read();p=goal;requestAnimationFrame(frame);await Promise.all(names.map(pic));ready=true})();
 }
 }
