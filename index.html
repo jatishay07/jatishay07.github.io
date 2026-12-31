@@ -36,7 +36,7 @@ html{scroll-snap-type:y mandatory;scrollbar-width:none}html::-webkit-scrollbar{d
 header{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,3vw,40px)}
 header a,header button{display:inline-flex;align-items:center;min-height:44px;font-weight:400;font-size:15px;transition:color .2s}
 header a:hover,header button:hover{color:var(--ember)}
-header div{display:flex;gap:26px}
+header div{display:flex;gap:26px;margin-left:auto}
 .t{position:absolute;z-index:3;left:16px;right:16px;bottom:clamp(28px,6.5vh,64px);text-align:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .7s,transform .9s,visibility .7s;pointer-events:none;text-shadow:0 1px 22px rgba(4,6,10,.9)}
 .t.on{opacity:1;visibility:visible;transform:none}
 .t h1,.t h2{font-weight:200;font-size:clamp(34px,5vw,72px);line-height:1.08;letter-spacing:-.02em}
@@ -58,7 +58,7 @@ html.wait{overflow:hidden}
 <div id="stage"><i style="top:0"></i><i style="top:20%"></i><i style="top:40%"></i><i style="top:60%"></i><i style="top:80%"></i><div id="pin">
 <canvas id="gl" role="img" aria-label="A dark cavern with still water. A huge ring holds a floating cloud of particles in front of a snowy mountain at night."></canvas>
 <div class="shade"></div>
-<header><button data-go="0">Atishay Jain</button><div><a href="projects/">Projects</a><a href="adventures/">Adventures</a></div></header>
+<header><div><a href="projects/">Projects</a><a href="adventures/">Adventures</a></div></header>
 <section class="t on"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Atishay Jain</h1></section>
 <section class="t"><h2>Speed</h2></section>
 <section class="t"><h2>Altitude</h2></section>
