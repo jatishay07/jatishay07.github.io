@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="wait">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects, Atishay Jain</title>
+<meta name="claude:search" content="A projects page set in a dark wind tunnel with a lifelike Formula SAE race car built from its real CAD. Each scroll flies the camera to one part, which comes apart: front wing mount, front wing, sidepod mount, body panel molds, nosecone mount, nosecone molds, steering wheel, headrest, and a note map. Each part has a written story about the decisions behind it.">
+<meta name="description" content="Parts Atishay Jain is designing for a Formula SAE race car, and the thinking behind each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
+<style>
+/* The same night as the home page, now inside a wind tunnel. */
+:root{--night:#04060a;--ice:#eef3fa;--soft:#b9c6da;--ember:#9cc8ff;--heat:#ff9a5c}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night);scroll-snap-type:y mandatory;scrollbar-width:none}html::-webkit-scrollbar{display:none}
+html.wait,html.hold{overflow:hidden}
+body{margin:0;color-scheme:dark;background:var(--night);color:var(--ice);font:300 17px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ember);outline-offset:6px;border-radius:4px}
+h1,h2,h3,p,dl,dd,ul{margin:0}
+#stage{height:calc(10*100vh);height:calc(10*100svh);position:relative}
+#stage>i{position:absolute;left:0;width:1px;height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(4,6,10,.55),transparent 15%),linear-gradient(90deg,rgba(4,6,10,.88),rgba(4,6,10,.62) 24%,rgba(4,6,10,.22) 42%,transparent 56%)}
+header{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,3vw,40px)}
+header a{display:inline-flex;align-items:center;min-height:44px;font-weight:400;font-size:15px;transition:color .2s}header a:hover{color:var(--ember)}header [aria-current]{color:var(--ember)}
+header div{display:flex;gap:26px}
+.t{position:absolute;z-index:3;left:clamp(20px,5vw,84px);width:min(420px,38vw);bottom:clamp(40px,13vh,128px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .6s,transform .8s,visibility .6s}
+.t.on{opacity:1;visibility:visible;transform:none}
+.t h1,.t h2{font-weight:200;font-size:clamp(34px,4.3vw,64px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.t:first-of-type{width:min(340px,30vw)}.t p{margin-top:16px;text-shadow:0 0 14px #04060a;color:var(--soft);font-size:clamp(16px,1.2vw,18px);text-wrap:pretty}
+#hint{color:var(--ice)}
+.more{margin-top:14px;min-height:44px;font-weight:400;background:linear-gradient(var(--ember),var(--ember)) 0 78%/0 1px no-repeat;background-size:100% 1px;transition:color .25s}.more:hover{color:var(--ember)}
+#marks{position:absolute;z-index:4;right:clamp(4px,1.6vw,22px);top:50%;transform:translateY(-50%);display:grid}
+#marks button{width:32px;height:30px;display:grid;place-items:center}#marks button::after{content:'';width:3px;height:12px;border-radius:2px;background:var(--ice);opacity:.34;transition:opacity .4s,height .4s,background .4s}
+#marks button:hover::after{opacity:.8}#marks .on::after{opacity:1;height:24px;background:var(--ember)}
+#labels{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#labels span{position:absolute;left:0;top:0;white-space:nowrap;font-size:14px;font-weight:400;opacity:0;color:var(--ice);text-shadow:0 0 10px #04060a,0 0 4px #04060a}
+#story{position:absolute;z-index:6;top:0;right:0;bottom:0;width:min(600px,52vw);overflow-y:auto;overscroll-behavior:contain;background:rgba(5,8,13,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:translateX(102%);visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),visibility .7s;scrollbar-width:thin;scrollbar-color:#2b3850 transparent}
+.reading #story{transform:none;visibility:visible}
+#story article{padding:76px clamp(20px,3.6vw,56px) 72px}
+#close{position:sticky;top:12px;float:right;margin:12px 16px 0 0;z-index:2;min-width:64px;min-height:44px;font-weight:400;font-size:15px;background:rgba(5,8,13,.9);border-radius:8px}#close:hover{color:var(--ember)}
+#story h2{font-weight:200;font-size:clamp(32px,3.4vw,48px);line-height:1.08;letter-spacing:-.02em}
+#story h3{margin-top:38px;font-weight:600;font-size:18px}
+#story p,#story li{margin-top:12px;color:#d3dcea;max-width:62ch;text-wrap:pretty}#story b{font-weight:600;color:var(--ice)}
+#story .lead{margin-top:20px;font-size:19px;color:var(--ice)}
+#story ul{padding-left:1.1em}
+#story dl div{margin-top:18px}#story dt{font-weight:400;color:var(--ice)}#story dd{margin-top:3px;color:#c3cede;max-width:62ch}
+table{width:100%;margin-top:20px;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px}caption{text-align:left;color:var(--soft);font-size:15px;padding-bottom:8px}th{font-weight:400;color:var(--soft);text-align:right;font-size:14px}td{text-align:right;border-top:1px solid #243047}th,td{padding:10px 0 10px 12px}th:first-child,td:first-child{text-align:left;padding-left:0}.bad{color:var(--heat);font-weight:600}
+.reading :is(#marks,.shade,header){opacity:0;visibility:hidden}
+.shade,header,#marks{transition:opacity .8s,visibility 0s}
+#pin:not(.live) :is(.shade,header,.t,#marks,#labels){opacity:0;visibility:hidden;transition:none}
+@media(max-aspect-ratio:4/5){
+ .shade{background:linear-gradient(rgba(4,6,10,.55),transparent 14%),linear-gradient(0deg,rgba(4,6,10,.92),rgba(4,6,10,.62) 30%,transparent 50%)}
+ .t,.t:first-of-type{left:20px;right:44px;width:auto;bottom:max(26px,4.5svh)}.t p{margin-top:10px}.more{margin-top:6px}
+ #story{top:38%;left:0;width:auto;border-radius:18px 18px 0 0;transform:translateY(102%)}#story article{padding-top:28px}
+ #labels span{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.t,#story,.shade,header{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"><i style="top:0.0000%"></i><i style="top:10.0000%"></i><i style="top:20.0000%"></i><i style="top:30.0000%"></i><i style="top:40.0000%"></i><i style="top:50.0000%"></i><i style="top:60.0000%"></i><i style="top:70.0000%"></i><i style="top:80.0000%"></i><i style="top:90.0000%"></i><div id="pin">
+<canvas id="gl" role="img" aria-label="A Formula SAE race car in a dark wind tunnel. Scrolling flies to each part and takes it apart."></canvas>
+<div class="shade"></div><div id="labels" aria-hidden="true"></div>
+<header><a href="../">Atishay Jain</a><div><a href="#" aria-current="page">Projects</a><a href="../adventures/">Adventures</a></div></header>
+<section class="t on"><h1>Projects</h1><p>Parts I’m designing for Longhorn Racing’s 2027 car, and the thinking behind each one.</p><p id="hint">Scroll, and the car comes apart.</p></section>
+<section class="t"><h2>Front wing mount</h2><p>A welded tab never lands exactly where the CAD says. So this joint is allowed to be a little wrong.</p><button class="more" data-story="1">Read the story</button></section>
+<section class="t"><h2>Front wing</h2><p>Five airfoils, twelve carbon spars and a lot of glue. The parts I’ve weighed on paper so far add up to 6.4 lb. The old wing was 11.9.</p><button class="more" data-story="2">Read the story</button></section>
+<section class="t"><h2>Sidepod mount</h2><p>My first version weighed 4.28 kg. This one is two tabs and two push-button pins on each side.</p><button class="more" data-story="3">Read the story</button></section>
+<section class="t"><h2>Body panel molds</h2><p>To make a smooth panel, you first make its exact opposite. Mine comes in seven blocks of foam per side.</p><button class="more" data-story="4">Read the story</button></section>
+<section class="t"><h2>Nosecone mount</h2><p>Three push-button latches hold the whole nose on. Press them, lift, and the front of the car is open.</p><button class="more" data-story="5">Read the story</button></section>
+<section class="t"><h2>Nosecone molds</h2><p>A male mold: the nose itself in foam, and the carbon goes over the outside. Eight blocks and one flat plate.</p><button class="more" data-story="6">Read the story</button></section>
+<section class="t"><h2>Steering wheel</h2><p>Same shape, same carbon, slightly denser foam. Three more grams took it from failing to holding.</p><button class="more" data-story="7">Read the story</button></section>
+<section class="t"><h2>Headrest</h2><p>My simulation said 37,000 MPa. No steel can take that. The computer was sure, and it was wrong.</p><button class="more" data-story="8">Read the story</button></section>
+<section class="t"><h2>Brain</h2><p>Everything I learn goes in here. 376 notes so far, and every line is a real link between two of them.</p><button class="more" data-story="9">Read the story</button></section>
+<nav id="marks" aria-label="Projects on this page"><button data-go="0" aria-label="Projects"></button><button data-go="1" aria-label="Front wing mount"></button><button data-go="2" aria-label="Front wing"></button><button data-go="3" aria-label="Sidepod mount"></button><button data-go="4" aria-label="Body panel molds"></button><button data-go="5" aria-label="Nosecone mount"></button><button data-go="6" aria-label="Nosecone molds"></button><button data-go="7" aria-label="Steering wheel"></button><button data-go="8" aria-label="Headrest"></button><button data-go="9" aria-label="Brain"></button></nav>
+<aside id="story" role="dialog" aria-modal="false" aria-labelledby="st" inert><button id="close">Close</button><article id="body"></article></aside>
+</div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
