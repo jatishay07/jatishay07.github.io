@@ -37,9 +37,9 @@ header{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:s
 header a,header button{display:inline-flex;align-items:center;min-height:44px;font-weight:400;font-size:15px;transition:color .2s}
 header a:hover,header button:hover{color:var(--ember)}
 header div{display:flex;gap:26px;margin-left:auto}
-.t{position:absolute;z-index:3;left:16px;right:16px;bottom:clamp(28px,6.5vh,64px);text-align:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .7s,transform .9s,visibility .7s;pointer-events:none;text-shadow:0 1px 22px rgba(4,6,10,.9)}
+.t{position:absolute;z-index:3;left:16px;right:16px;bottom:clamp(20px,4vh,44px);text-align:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .7s,transform .9s,visibility .7s;pointer-events:none;text-shadow:0 1px 22px rgba(4,6,10,.9)}
 .t.on{opacity:1;visibility:visible;transform:none}
-.t h1,.t h2{font-weight:200;font-size:clamp(34px,5vw,72px);line-height:1.08;letter-spacing:-.02em}
+.t h1,.t h2{font-weight:200;font-size:clamp(28px,3.2vw,60px);line-height:1.08;letter-spacing:-.02em}
 .t p{margin-top:10px;color:var(--soft);font-size:clamp(16px,1.25vw,18px)}
 .doors{display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(28px,6vw,96px)}
 .doors a{pointer-events:auto;font-weight:200;font-size:clamp(34px,5vw,72px);line-height:1.2;letter-spacing:-.02em;background:linear-gradient(var(--ember),var(--ember)) 0 96%/0 2px no-repeat;transition:background-size .4s,color .3s}
@@ -52,6 +52,9 @@ header div{display:flex;gap:26px;margin-left:auto}
 html.wait{overflow:hidden}
 #again{position:absolute;z-index:4;right:clamp(16px,3vw,40px);bottom:14px;min-height:44px;font-size:15px;color:var(--soft)}#again:hover{color:var(--ice)}
 @media(prefers-reduced-motion:reduce){.t,.shade,header{transition:none}}
+
+/* large screens: small text grows with the window */
+@media(min-width:1700px){header a,header button{font-size:clamp(15px,.82vw,22px)}#labels span{font-size:clamp(14px,.8vw,21px);text-shadow:0 0 12px #04060a,0 0 5px #04060a,0 0 2px #04060a}.more{font-size:clamp(17px,.85vw,22px)}.t p{font-size:clamp(18px,.9vw,24px)}#marks button{width:40px;height:38px}#marks button::after{width:4px;height:16px}#marks .on::after{height:32px}}
 </style>
 </head>
 <body>
@@ -233,7 +236,7 @@ void main(){
     float ch=pow(1.-fract(gS.x*2.+t*1.5),5.);c+=mix(tint,vec3(1),.5)*gS.y*(.10+ch*1.5)*act.x;}
   if(act.y>.01){   /* Altitude: northern lights over the mountain and in the water, snow, a sea of cloud */
     float hz=.5-.5*fwd.z/(up.z*half_.y),as=half_.x/half_.y;vec2 q=vec2((u0.x-.5)*as,(u0.y-hz)*half_.y*4.6);
-    float sky=(1.-smoothstep(.004,.02,d))*smoothstep(.56,.44,A.r/max(A.b,.02))*step(hz,u0.y);vec3 up_=aurora(q);
+    float sky=texture(dep,u).b*step(hz,u0.y);vec3 up_=aurora(q);
     vec3 dn=aurora(vec2((u.x-.5)*as,(hz-u.y)*half_.y*4.6))*wet*smoothstep(.0,.05,hz-u.y);vec3 cast_=mix(vec3(.10,.95,.66),vec3(.16,.5,1.),.5+.5*sin(t*.3+u0.x*5.));
     float open_=1.-smoothstep(.06,.17,d);c*=1.-act.y*(.50*sky+.16*open_*(1.-sky));c+=act.y*(up_*sky*1.25+A*cast_*.72*open_*(1.-sky)+dn*.42);c+=act.y*(max(B-A*.3,vec3(0))*cast_*1.05+A*cast_*.6)*cave*(.75+.25*sin(t*.7+u0.x*4.));
     float y=u0.y-hz,cl=fbm(vec2(u0.x*as*3.2-t*.05,u0.y*11.+t*.02))+.5*fbm(vec2(u0.x*as*7.+t*.07,u0.y*22.));

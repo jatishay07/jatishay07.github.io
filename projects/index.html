@@ -63,6 +63,9 @@ table{width:100%;margin-top:20px;border-collapse:collapse;font-variant-numeric:t
  #labels span{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.t,#story,.shade,header{transition:none}}
+
+/* large screens: small text grows with the window */
+@media(min-width:1700px){header a,header button{font-size:clamp(15px,.82vw,22px)}#labels span{font-size:clamp(14px,.8vw,21px);text-shadow:0 0 12px #04060a,0 0 5px #04060a,0 0 2px #04060a}.more{font-size:clamp(17px,.85vw,22px)}.t p{font-size:clamp(18px,.9vw,24px)}#marks button{width:40px;height:38px}#marks button::after{width:4px;height:16px}#marks .on::after{height:32px}}
 </style>
 </head>
 <body>
