@@ -348,7 +348,7 @@ const bar=$('#load'),SMALL=.17,LOAD=1.25;
 let phase=0,shown=0,ready=false,rev=0,wide=0,scl=SMALL;   /* phase 0 loading, 2 open */
 
 
-let W=1,H=1,dpr=1,fit0=[1,1],raw=0,dirn=1,idle=0,goal=0,p=0,now=0,last=0,born=0,spin=0,seen=true,glow=0,heat=0,count=N,slow=0;
+let W=1,H=1,dpr=1,fit0=[1,1],raw=0,dirn=1,idle=0,goal=0,p=0,now=0,last=0,born=0,spin=0,seen=true,glow=0,heat=0,count=N,goalN=N,slow=0;
 let mx=0,my=0,sx=0,sy=0,cx=.5,cy=.62,touched=-9,hx=0,hz=0,px_=0,pz_=0,has=false,wave=null;
 const drops=new Float32Array(42).fill(-99);let dn=0,ldx=99,ldy=99,nextDrip=2;
 const drop=(x,y)=>{drops.set([x,y,now],dn*3);dn=(dn+1)%14};
@@ -403,7 +403,7 @@ let acc=0,frames=0,skid=0,shownAt=-1;
 function frame(ms){
   requestAnimationFrame(frame);const t=ms/1000,real=t-last,dt=Math.min(.034,real);last=t;now=t;if(!seen)return;
   /* step the quality down once or twice on slower machines */
-  if(t-born>4&&slow<2&&real<.5){acc+=real;if(++frames===50){if(acc/50>.026){slow++;if(slow>1){size()}else count=Math.round(N*.6)}acc=frames=0}}
+  if(t-born>1.2&&slow<2&&real<.5){acc+=real;if(++frames===50){if(acc/50>.026){slow++;if(slow>1){size()}else goalN=Math.round(N*.6)}acc=frames=0}}if(count>goalN)count=Math.max(goalN,count-Math.ceil(N*.006));
   /* loading */
   if(phase<2){
     shown=calm?(ready?1:0):Math.min(ready?1:.9*got/names.length,shown+Math.min(.05,real)/LOAD);bar.setAttribute('aria-valuenow',Math.round(shown*100));
