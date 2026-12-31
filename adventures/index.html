@@ -11,6 +11,13 @@
 <meta property="og:image" content="https://jatishay07.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="The mountains Atishay Jain has climbed, from Hallasan to Whitney, and the one on Mars that comes next.">
+<link rel="canonical" href="https://jatishay07.github.io/adventures/">
+<meta property="og:url" content="https://jatishay07.github.io/adventures/">
+<meta property="og:site_name" content="Atishay Jain">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark cavern with a ring of light in front of a snowy mountain">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
 <style>
@@ -74,13 +81,19 @@ header a,#labels span{text-shadow:0 0 14px rgba(6,10,20,.95),0 0 5px rgba(6,10,2
 
 /* large screens: small text grows with the window */
 @media(min-width:1700px){header a,header button{font-size:clamp(15px,.82vw,22px)}#labels span{font-size:clamp(14px,.8vw,21px);text-shadow:0 0 12px #04060a,0 0 5px #04060a,0 0 2px #04060a}.more{font-size:clamp(17px,.85vw,22px)}.t p{font-size:clamp(18px,.9vw,24px)}#marks button{width:40px;height:38px}#marks button::after{width:4px;height:16px}#marks .on::after{height:32px}}
+
+/* story panel: a solid bar behind Close so text never scrolls under it; text grows on big screens */
+#story::before{content:'';position:sticky;top:0;display:block;height:68px;margin-bottom:-68px;z-index:1;background:linear-gradient(rgba(5,8,13,.97) 72%,rgba(5,8,13,0));pointer-events:none}
+@media(max-aspect-ratio:4/5){#story article{padding-top:60px}}
+@media(min-width:1700px){#story p,#story li,#story dd{font-size:clamp(17px,.95vw,21px)}#story .lead{font-size:clamp(19px,1.05vw,24px)}#story h3{font-size:clamp(18px,1vw,22px)}#story{width:min(720px,40vw)}}
+@media(min-aspect-ratio:4/5){.t{width:min(600px,44vw)}}
 </style>
 </head>
 <body>
 <div id="stage"><i style="top:0.0000%"></i><i style="top:9.0909%"></i><i style="top:18.1818%"></i><i style="top:27.2727%"></i><i style="top:36.3636%"></i><i style="top:45.4545%"></i><i style="top:54.5455%"></i><i style="top:63.6364%"></i><i style="top:72.7273%"></i><i style="top:81.8182%"></i><i style="top:90.9091%"></i><div id="pin">
 <canvas id="gl" role="img" aria-label="Snowy mountains rising out of a sea of clouds. Scrolling flies from one summit to the next."></canvas>
 <div class="shade"></div><div id="labels" aria-hidden="true"></div>
-<header><a href="../">Home</a><div><a href="../projects/">Projects</a><a href="#" aria-current="page">Adventures</a></div></header>
+<header><a href="../">Home</a><div><a href="../projects/">Projects</a><a href="./" aria-current="page">Adventures</a></div></header>
 <section class="t on"><h1>Adventures</h1><p id="hint"></p></section>
 <section class="t"><h2>Hallasan</h2><p class="ft">6,388 ft</p><button class="more" data-story="1">Read the story</button></section>
 <section class="t"><h2>Mount St. Helens</h2><p class="ft">8,363 ft</p><button class="more" data-story="2">Read the story</button></section>
@@ -89,12 +102,28 @@ header a,#labels span{text-shadow:0 0 14px rgba(6,10,20,.95),0 0 5px rgba(6,10,2
 <section class="t"><h2>Mount Adams</h2><p class="ft">12,276 ft</p><button class="more" data-story="5">Read the story</button></section>
 <section class="t"><h2>Mount Fuji</h2><p class="ft">12,388 ft</p><button class="more" data-story="6">Read the story</button></section>
 <section class="t"><h2>Mount Shasta</h2><p class="ft">14,179 ft</p><button class="more" data-story="7">Read the story</button></section>
-<section class="t"><h2>Mount Rainier</h2><p class="ft">14,411 ft</p><button class="more" data-story="8">Read the story</button></section>
+<section class="t"><h2>Mount Rainier</h2><p class="ft">14,410 ft</p><button class="more" data-story="8">Read the story</button></section>
 <section class="t"><h2>Mount Whitney</h2><p class="ft">14,505 ft</p><button class="more" data-story="9">Read the story</button></section>
 <section class="t"><h2>Olympus Mons</h2><p class="ft">About 72,000 ft</p><button class="more" data-story="10">Read the story</button></section>
 <nav id="marks" aria-label="Mountains on this page"><button data-go="0" aria-label="Adventures"></button><button data-go="1" aria-label="Hallasan"></button><button data-go="2" aria-label="Mount St. Helens"></button><button data-go="3" aria-label="Glacier Peak"></button><button data-go="4" aria-label="Mount Baker"></button><button data-go="5" aria-label="Mount Adams"></button><button data-go="6" aria-label="Mount Fuji"></button><button data-go="7" aria-label="Mount Shasta"></button><button data-go="8" aria-label="Mount Rainier"></button><button data-go="9" aria-label="Mount Whitney"></button><button data-go="10" aria-label="Olympus Mons"></button></nav>
-<aside id="story" role="dialog" aria-modal="false" aria-labelledby="st" inert><button id="close">Close</button><article id="body"></article></aside>
+<p id="now" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p><aside id="story" role="dialog" aria-modal="true" aria-labelledby="st" inert><button id="close">Close</button><article id="body"></article></aside>
 </div></div>
+<script>
+/* safety net: if 3D can't start or loading stalls, show the still picture instead of a black page; keep Tab inside an open story; announce stops */
+(()=>{const $=s=>document.querySelector(s),root=document.documentElement,dir=matchMedia('(max-aspect-ratio:4/5)').matches?'p/':'l/';
+const LOADING='Loading the 3D scene\u2026';
+const still=msg=>{const p=$('#pin');if(!p)return;root.classList.remove('wait');p.classList.add('live');const g=$('#gl');if(g)g.style.background='#04060a url('+dir+'s0.webp) center/cover';const h=$('#hint');if(h&&msg&&!h.textContent)h.textContent=msg};
+let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+const NO3D='3D graphics are turned off in this browser, so this page can\u2019t move here.';
+addEventListener('error',()=>{if(root.classList.contains('wait'))still(NO3D)});
+addEventListener('DOMContentLoaded',()=>{
+ if(!ok)still(NO3D);
+ setTimeout(()=>{if(root.classList.contains('wait'))still(LOADING)},15000);
+ const t=setInterval(()=>{const pk=window.__peek&&window.__peek();if(pk&&pk.live){const h=$('#hint');if(h&&h.textContent===LOADING)h.textContent='';clearInterval(t)}},1000);
+ document.addEventListener('keydown',e=>{const st=$('#story'),p=$('#pin');if(e.key!=='Tab'||!st||!p||!p.classList.contains('reading'))return;const f=[...st.querySelectorAll('a[href],button,[tabindex]:not([tabindex="-1"])')];if(!f.length)return;const a=f[0],b=f[f.length-1],c=document.activeElement;if(!st.contains(c)){e.preventDefault();a.focus()}else if(e.shiftKey&&c===a){e.preventDefault();b.focus()}else if(!e.shiftKey&&c===b){e.preventDefault();a.focus()}});
+ const ann=()=>{const n=document.getElementById('now'),b=document.querySelector('#marks .on');if(n&&b){const t=b.getAttribute('aria-label')||'';if(n.textContent!==t)n.textContent=t}};const mk=document.getElementById('marks');if(mk)new MutationObserver(ann).observe(mk,{subtree:true,attributes:true,attributeFilter:['class']});
+});})();
+</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

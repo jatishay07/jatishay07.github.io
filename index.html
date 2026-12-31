@@ -12,6 +12,13 @@
 <meta property="og:image" content="https://jatishay07.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Atishay Jain: race car parts for Longhorn Racing, and the mountains I have climbed.">
+<link rel="canonical" href="https://jatishay07.github.io/">
+<meta property="og:url" content="https://jatishay07.github.io/">
+<meta property="og:site_name" content="Atishay Jain">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dark cavern with a ring of light in front of a snowy mountain">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;600&display=swap">
 <style>
@@ -66,7 +73,8 @@ html.wait{overflow:hidden}
 <canvas id="gl" role="img" aria-label="A dark cavern with still water. A huge ring holds a floating cloud of particles in front of a snowy mountain at night."></canvas>
 <div class="shade"></div>
 <header><div><a href="projects/">Projects</a><a href="adventures/">Adventures</a></div></header>
-<section class="t on"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Atishay Jain</h1><span class="cue" aria-hidden="true"></span></section>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">Atishay Jain</h1><p id="now" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
+<section class="t on"><span class="cue" aria-hidden="true"></span></section>
 <section class="t"><h2>Speed</h2></section>
 <section class="t"><h2>Altitude</h2></section>
 <section class="t"><h2>Curiosity</h2></section>
@@ -327,7 +335,7 @@ in float hot,rim,fog,sz;in vec3 tint;in vec2 at;out vec4 o;uniform float sun,lum
   if(metal>.5){float b=pow(max(0.,dot(n,normalize(vec3(.3,.5,.8)))),18.)*fl;l=smoothstep(.2,.9,l)*1.1+b*1.6;}
   vec3 c=tint*(lum*1.5+l*.66)*mix(rim,1.,hotk>.5?0.:.55)+tcol*hot*(.45+n.z*.75);if(fog>.5)c=c*.42;o=vec4(c,smoothstep(1.,.55,r));}`);
 
-if(!gl){cv.style.background=`url(${dir}base.webp) center/cover`;pin.classList.add('live')}
+if(!gl){cv.style.background=`url(${dir}base.webp) center/cover`;pin.classList.add('live');$('#load').hidden=true;texts.forEach((x,i)=>x.classList.toggle('on',i===texts.length-1))}
 else{
 const T={};let got=0;const names=['base','z','lit','marks','dawn'];
 const pic=n=>new Promise(ok=>{const im=new Image();im.onload=()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
@@ -407,7 +415,7 @@ function frame(ms){
   /* loading */
   if(phase<2){
     shown=calm?(ready?1:0):Math.min(ready?1:.9*got/names.length,shown+Math.min(.05,real)/LOAD);bar.setAttribute('aria-valuenow',Math.round(shown*100));
-    if(shown>=1){phase=2;rev=calm?9:0;scl=calm?1:SMALL;born=calm?t-9:t;if(calm){wide=1;live()}}
+    if(shown>=1){phase=2;bar.hidden=true;rev=calm?9:0;scl=calm?1:SMALL;born=calm?t-9:t;if(calm){wide=1;live()}}
   }else if(rev<4){
     const was=rev;rev+=Math.min(.05,real);
     /* a small breath in, then it opens */
@@ -442,5 +450,6 @@ const live=()=>{pin.classList.add('live');root.remove('wait')};
 }
 }
 </script>
+<script>addEventListener("DOMContentLoaded",()=>{const ann=()=>{const n=document.getElementById('now'),b=document.querySelector('#marks .on');if(n&&b){const t=b.getAttribute('aria-label')||'';if(n.textContent!==t)n.textContent=t}};const mk=document.getElementById('marks');if(mk)new MutationObserver(ann).observe(mk,{subtree:true,attributes:true,attributeFilter:['class']});});</script>
 </body>
 </html>
