@@ -96,7 +96,9 @@ const hw=tall?.8333*9/16:.66667,hh=tall?.8333:.375;
 const seen3=p=>{const y=p[1]-C[1],z=p[2]-C[2],d=y*F[1]+z*F[2];return[p[0]/(d*hw),(y*UP[1]+z*UP[2])/(d*hh)]};
 
 /* ---------- shapes the cloud can take ---------- */
-const N=tall||innerWidth<760?55000:150000;
+/* weak graphics chips (laptop Intel/AMD built-in, software): fewer grains, lower resolution, no glow fog */
+const weak=(()=>{try{const x=gl&&gl.getExtension('WEBGL_debug_renderer_info'),r=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):'';return /Intel|UHD|Iris|Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|SwiftShader|llvmpipe|Mali|Adreno [1-6]/i.test(r)&&!/NVIDIA|GeForce|RTX|Arc\(TM\) A/i.test(r)}catch(e){return false}})();
+const N=tall||innerWidth<760?55000:weak?80000:150000;
 const make=fn=>{const a=new Float32Array(N*3);a.shade=new Float32Array(N);a.cell=new Float32Array(N);for(let i=0;i<N;i++){const p=fn(i);a.shade[i]=p[3]??1;a.cell[i]=p[4]??0;a[i*3]=p[0];a[i*3+1]=p[2];a[i*3+2]=p[1]}return a};   /* fn gives x, up, depth */
 const orb=make(()=>{const a=R()*TAU,u=R()*2-1,s=Math.sqrt(1-u*u),x=Math.cos(a)*s,z=Math.sin(a)*s,b=Math.sin(x*5+u*4)*Math.sin(z*5-u*3),r=R()<.22?.35+R()*.5:1.55+b*.20+(R()-.5)*.06*(1+b);return[x*r,u*r,z*r]});
 /* a formula student car. Nose points to -x; y is up. Every part gives a point and how much light falls on it. */
@@ -216,7 +218,7 @@ vec3 aurora(vec2 q){vec3 a=vec3(0);for(int i=0;i<3;i++){float f=float(i),x=q.x*1
     a+=mix(vec3(.10,1.,.62),mix(vec3(.14,.55,1.),vec3(.62,.26,1.),smoothstep(.13,.36,y)),smoothstep(.02,.18,y))*e*ray*(.55+.45*ns(vec2(x*1.4+t*.13,f*3.)))*(.95-f*.2);}
   return a;}
 /* flakes of snow, near ones big and fast */
-float snow(vec2 q){float s=0.;for(int i=0;i<7;i++){float f=float(i)*.72,z=46.-f*8.;vec2 g=q*z+vec2(-t*(1.5+f*.5)+sin(t*.5+q.y*3.)*.5,t*(2.1+f*.45));vec2 id=floor(g),c=fract(g)-.5,o=(vec2(h2(id+f*17.),h2(id+f*31.+4.))-.5)*.7;
+float snow(vec2 q){float s=0.;for(int i=${weak?3:0};i<7;i++){float f=float(i)*.72,z=46.-f*8.;vec2 g=q*z+vec2(-t*(1.5+f*.5)+sin(t*.5+q.y*3.)*.5,t*(2.1+f*.45));vec2 id=floor(g),c=fract(g)-.5,o=(vec2(h2(id+f*17.),h2(id+f*31.+4.))-.5)*.7;
     s+=smoothstep(.085,.02,length((c-o)*vec2(1.,.75)))*step(.45+f*.09,h2(id+f*9.))*(.45+f*.13);}return s;}
 void main(){
   vec2 u0=ctr+(v-.5)*fit,u=u0;
@@ -239,7 +241,7 @@ void main(){
   float cave=smoothstep(.09,.17,d);vec3 r1=fwd+vec3(1,0,0)*(u0.x*2.-1.)*half_.x+up*(u0.y*2.-1.)*half_.y;vec2 oc=(u0-orbat)*vec2(half_.x/half_.y,1.);
   vec2 gt=act.x+act.y+act.z>.01?gate(u0*2.-1.):vec2(0);
   if(act.x>.01){   /* Speed: pulses of light race down the walls and over the water towards you, streaks pour out of the ring */
-    float ds=0.,j0=h2(gl_FragCoord.xy)*6.283;for(int i=0;i<8;i++){float a0=j0+float(i)*2.4;ds+=max(texture(dep,u0+vec2(cos(a0),sin(a0)*asp)*(.004+.0016*float(i))/vec2(asp,1.)).r,d*.8);}ds=ds/8.+(h2(gl_FragCoord.yx+3.)-.5)*.004;
+    float ds=0.,j0=h2(gl_FragCoord.xy)*6.283;for(int i=0;i<${weak?4:8};i++){float a0=j0+float(i)*2.4;ds+=max(texture(dep,u0+vec2(cos(a0),sin(a0)*asp)*(.004+.0016*float(i))/vec2(asp,1.)).r,d*.8);}ds=ds/8.+(h2(gl_FragCoord.yx+3.)-.5)*.004;
     float Y=cam.y+(4./max(ds,.02)-4.),p1=fract((Y+t*21.)/11.),p2=fract((Y+t*33.+4.)/23.);
     float run=exp(-p1*6.)*smoothstep(0.,.16,p1)*1.5+exp(-p2*8.)*smoothstep(0.,.10,p2)*1.6;vec3 hot=max(B-A*.55,vec3(0));c=mix(c,c*.62,act.x*cave);c+=(hot*1.35+dot(B,vec3(.33))*tint*.85)*run*cave*act.x;
     float an=atan(oc.y,oc.x),R=length(oc),st=0.;for(int i=0;i<3;i++){float f=float(i),n_=100.+f*60.,k0=floor((an/6.28318+.5)*n_),q0=h2(vec2(k0,f*13.)),fr=fract(q0*9.+t*(.85+q0*.9)),hd=.36*pow(9.,fr*fr)-.02,w0=abs(fract((an/6.28318+.5)*n_)-.5);
@@ -360,7 +362,7 @@ let W=1,H=1,dpr=1,fit0=[1,1],raw=0,dirn=1,idle=0,goal=0,p=0,now=0,last=0,born=0,
 let mx=0,my=0,sx=0,sy=0,cx=.5,cy=.62,touched=-9,hx=0,hz=0,px_=0,pz_=0,has=false,wave=null;
 const drops=new Float32Array(42).fill(-99);let dn=0,ldx=99,ldy=99,nextDrip=2;
 const drop=(x,y)=>{drops.set([x,y,now],dn*3);dn=(dn+1)%14};
-const size=()=>{W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,slow>1?1:1.75);cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);const a=W/H;fit0=a>AR?[1,AR/a]:[a/AR,1]};
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,slow>1?1:weak?1.25:1.75);cv.width=W*dpr;cv.height=H*dpr;gl.viewport(0,0,cv.width,cv.height);const a=W/H;fit0=a>AR?[1,AR/a]:[a/AR,1]};
 /* where the page is, in stops. The scene starts moving as soon as a scroll leaves a stop, and always settles on one */
 const read=()=>{const g=clamp(-stage.getBoundingClientRect().top/innerHeight,0,4);if(Math.abs(g-raw)>1e-4)dirn=g>raw?1:-1;raw=g;goal=clamp(dirn>0?Math.ceil(g-.12):Math.floor(g+.12),0,4)};
 const go=n=>{n=clamp(n,0,4);scrollTo({top:stage.offsetTop+n*innerHeight,behavior:'instant'});read();goal=n};
@@ -430,7 +432,7 @@ function frame(ms){
   if(t-touched>3.5){const a=t*.32;ux=Math.sin(a)*.78;uy=.16+Math.sin(a*1.7+1)*.42}   /* nobody there: the light wanders by itself */
   if(!calm){sx+=((t-touched>3.5?0:mx)-sx)*e;sy+=((t-touched>3.5?0:my)-sy)*e}const f=t-touched>3.5?1-Math.exp(-dt*1.1):1-Math.exp(-dt*9);cx+=((ux+1)/2-cx)*f;cy+=((uy+1)/2-cy)*f;
   if(!calm&&t>nextDrip){drop((R()-.5)*7,-5+R()*9);nextDrip=t+2.5+R()*4}
-  for(let i=0;i<3;i++)act[i]=smooth(.78,.12,Math.abs(p-1-i))*(phase<2?0:1);
+  for(let i=0;i<3;i++)act[i]=smooth(weak?.62:.78,.12,Math.abs(p-1-i))*(phase<2?0:1);
   if(act[0]>.5&&!calm&&t>skid){drop(-3.4+R()*6.8,2.4+R()*2.6);skid=t+.22}
   const sun=smooth(3.15,4,p),wake=smooth(.9,2.6,rev),part=Math.abs(p-Math.round(p))*2;
   glow+=(((calm?.35:.24+.07*Math.sin(t*.9))+heat*.75+part*.25)*wake-glow)*Math.min(1,dt*6);
@@ -440,7 +442,7 @@ function frame(ms){
   gl.disable(gl.DEPTH_TEST);gl.useProgram(room.p);gl.bindVertexArray(quad);const u=room.u;['base','lit','marks','dawn','z'].forEach((n,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,T[n]);gl.uniform1i(u[n==='z'?'dep':n],i)});
   cam(u);gl.uniform2f(u.mouse,sx,sy);gl.uniform2f(u.cur,cx,cy);gl.uniform1f(u.t,t);gl.uniform1f(u.glow,glow);gl.uniform1f(u.torch,wake);gl.uniform1f(u.sun,sun);gl.uniform1f(u.asp,W/H);gl.uniform3fv(u.drops,drops);for(let i=0;i<9;i++)pal[i]+=(K.p[i]-pal[i])*e;for(let i=0;i<3;i++)tint[i]+=(K.t[i]-tint[i])*e;gl.uniform3f(u.tint,...tint);gl.uniform2f(u.orbat,...OA);gl.uniform1f(u.rev,rev);gl.uniform1f(u.arc,shown);gl.uniform1f(u.k_,scl);gl.drawArrays(gl.TRIANGLES,0,3);
   gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(cloud.p);gl.bindVertexArray(side[cur].show);{const k=phase<2?0:clamp(Math.round(p),0,4);attr(cloud.p,'e',1,k===3?side[cur].lb:shades[k]);gl.uniform1f(cloud.u.at3,k===3?1:0);gl.uniform1f(cloud.u.H_,H*dpr*.016);gl.uniform1f(cloud.u.ez,smooth(.5,.14,Math.abs(p-k)))}const w=cloud.u;cam(w);gl.uniform1i(w.dep,4);gl.uniform1f(w.scl,scl);gl.uniform1f(w.nr,Math.floor(N*.05));gl.uniform3fv(w.pal,pal);gl.uniform3f(w.tcol,...tint);gl.uniform3f(w.gw,...(p<.5?D.g:K.hot?[1,0,0]:[.3,.7,0]));gl.uniform1f(w.hotk,K.hot?1:.22);gl.uniform1f(w.lum,K.lum||.42);gl.uniform1f(w.metal,D.metal&&p<.5?1:0);gl.uniform1f(w.hole,hole?D.hole:0);gl.uniform1f(w.prism,K.prism?1:0);
-  gl.uniform1f(w.px,H*dpr/800*1.62*Math.pow(30000/N,.36)*(N<1e5?.86:1));gl.uniform1f(w.glow,glow);gl.uniform1f(w.t,t);gl.uniform1f(w.sun,sun);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(rev>1){gl.uniform1f(w.flip,1);gl.drawArrays(gl.POINTS,0,count>>1)}gl.uniform1f(w.flip,0);gl.drawArrays(gl.POINTS,0,count);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(!K.hot){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.uniform1f(w.flip,2);gl.drawArrays(gl.POINTS,0,count>>2);gl.depthMask(true);gl.disable(gl.BLEND)}
+  gl.uniform1f(w.px,H*dpr/800*1.62*Math.pow(30000/N,.36)*(N<1e5?.86:1));gl.uniform1f(w.glow,glow);gl.uniform1f(w.t,t);gl.uniform1f(w.sun,sun);gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(rev>1){gl.uniform1f(w.flip,1);gl.drawArrays(gl.POINTS,0,weak?count>>2:count>>1)}gl.uniform1f(w.flip,0);gl.drawArrays(gl.POINTS,0,count);gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);if(!K.hot&&!weak){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.depthMask(false);gl.uniform1f(w.flip,2);gl.drawArrays(gl.POINTS,0,count>>2);gl.depthMask(true);gl.disable(gl.BLEND)}
   const at=Math.round(p);if(at!==shownAt){shownAt=at;$$('#marks button').forEach((b,i)=>{b.classList.toggle('on',i===at);i===at?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')})}texts.forEach((x,i)=>x.classList.toggle('on',i===at&&Math.abs(p-at)<.22));
 }
 pal.set(K.p);tint.splice(0,3,...K.t);
