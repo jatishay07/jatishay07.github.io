@@ -105,6 +105,7 @@ table{width:100%;margin-top:20px;border-collapse:collapse;font-variant-numeric:t
 const LOADING='Loading the 3D scene\u2026';
 const still=msg=>{const p=$('#pin');if(!p)return;root.classList.remove('wait');p.classList.add('live');const g=$('#gl');if(g)g.style.background='#04060a url('+dir+'s0.webp) center/cover';const h=$('#hint');if(h&&msg&&!h.textContent)h.textContent=msg};
 let ok=false;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}
+try{const c=document.createElement('canvas').getContext('webgl2'),x=c&&c.getExtension('WEBGL_debug_renderer_info'),r=x?c.getParameter(x.UNMASKED_RENDERER_WEBGL):'';window.__weak=/Intel|UHD|Iris|Radeon\(TM\) Graphics|Radeon Graphics|Vega \d|SwiftShader|llvmpipe|Mali|Adreno [1-6]/i.test(r)&&!/NVIDIA|GeForce|RTX|Arc\(TM\) A/i.test(r);const l=c&&c.getExtension('WEBGL_lose_context');l&&l.loseContext()}catch(e){}
 const NO3D='3D graphics are turned off in this browser, so this page can\u2019t move here.';
 addEventListener('error',()=>{if(root.classList.contains('wait'))still(NO3D)});
 addEventListener('DOMContentLoaded',()=>{
